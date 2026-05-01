@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>專業戶外滅蚊機安裝服務</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f5f7f5;
+  color: #333;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 頂部選單 */
+header {
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 99;
+}
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  gap: 15px;
+}
+
+.logo-img {
+  height: 90px;
+  width: auto;
+  display: block;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #2E7D32;
+}
+.website {
+  font-size: 14px;
+  color: #666;
+  margin-top: 4px;
+}
+.nav-links a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+.nav-links a:hover {
+  color: #2E7D32;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  .logo-img {
+    height: 40px;
+  }
+  .logo {
+    font-size: 18px;
+  }
+}
+
+/* 橫幅 */
+.banner {
+  background-image: url(banner-bg.jpg);
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  text-align: center;
+  padding: 70px 20px;
+  margin-bottom: 40px;
+  position: relative;
+}
+.banner::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4);
+  z-index: 1;
+}
+.banner h1, .banner p {
+  position: relative;
+  z-index: 2;
+}
+.banner h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+.banner p {
+  font-size: 16px;
+}
+
+/* 標題 */
+.section-title {
+  text-align: center;
+  font-size: 24px;
+  margin: 50px 0 25px;
+  color: #2E7D32;
+}
+
+/* 產品卡片 */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 35px;
+  margin-bottom: 50px;
+}
+.product-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.product-card img {
+  width: 100%;
+  height:200px;
+  object-fit: contain;
+  display: block;
+  background: #fff;
+}
+.product-info {
+  padding: 18px;
+}
+.product-info h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.product-info p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 10px;
+}
+.price {
+  font-weight: bold;
+  color: #2E7D32;
+  font-size: 16px;
+}
+
+/* 關於我們 */
+.about-box {
+  background: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  margin-bottom: 40px;
+  line-height: 1.7;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.about-box p {
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+/* 安裝案例 */
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+.case-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.case-card img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+.case-info {
+  padding: 18px;
+}
+.case-info h3 {
+  color: #2E7D32;
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+.case-info p {
+  font-size: 14px;
+  color: #555;
+}
+
+/* 安裝位置 */
+.install-locations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin: 15px 0 25px;
+}
+.loc-item {
+  text-align: center;
+}
+.loc-item img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+.loc-item p {
+  font-size: 14px;
+  color: #333;
+}
+
+.simple-info {
+  background: #fff;
+  border-radius: 8px;
+  padding: 30px;
+  margin-bottom: 50px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.simple-info h3 {
+  color: #2E7D32;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+.simple-info p {
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+.simple-info ul {
+  margin-left: 20px;
+  margin-bottom: 20px;
+}
+.simple-info li {
+  margin-bottom: 6px;
+}
+
+/* 保養小知識 */
+.box {
+  background: #f9fff9;
+  border-left: 4px solid #2E7D32;
+  padding: 20px 25px;
+  border-radius: 6px;
+  margin: 25px auto;
+  line-height: 1.7;
+  max-width: 1100px;
+}
+.box h2 {
+  font-size: 18px;
+  color: #2E7D32;
+  margin-bottom: 12px;
+}
+.box ul {
+  margin-left: 20px;
+  margin-bottom: 12px;
+}
+.box li {
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+/* 聯絡我們 */
+.contact-box {
+  background: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  margin-bottom: 50px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.contact-box p {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+footer {
+  background: #2E7D32;
+  color: #fff;
+  text-align: center;
+  padding: 25px 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container header-inner">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <img src="images/logo.jpg" class="logo-img" alt="Logo">
+      <div>
+        <div class="logo">專業戶外滅蚊機安裝</div>
+        <div class="website">www.hkamazingfest.com</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#product">產品</a>
+      <a href="#cases">安裝案例</a>
+      <a href="#about">關於我們</a>
+      <a href="#contact">聯絡我們</a>
+    </div>
+  </div>
+</header>
+
+<section class="banner">
+  <h1>專業上門安裝戶外滅蚊機</h1>
+  <p>村屋｜花園｜餐廳外賣｜大廈｜學校 全方位無蚊環境</p>
+</section>
+
+<h2 class="section-title" id="product">滅蚊機產品</h2>
+<div class="container product-grid">
+
+  <div class="product-card">
+    <img src="images/prod5.jpg" alt="戶外防水掛牆吸入式滅蚊機">
+    <div class="product-info">
+      <h3>戶外防水掛牆吸入式滅蚊機</h3>
+      <p>防雨防曬，適合學校戶外，醫院戶外，游泳池露天的地方等</p>
+      <div style="font-size:13px; color:#555; margin:10px 0; line-height:1.7;">
+        <p>⚡ 功率：22W</p>
+        <p>🌿 適用面積：40–150㎡</p>
+        <p>💧 防水等級：IP55 防暴雨 防塵</p>
+        <p>🔌 供電：AC 220V</p>
+        <p>📌 安裝：掛牆固定式</p>
+        <div style="border-top:1px solid #eee; padding-top:8px; margin-top:10px;">
+          <p>✔ 防雨防曬外殼</p>
+          <p>✔ 靜音吸入式設計</p>
+          <p>✔ 無電擊安全無噪音</p>
+          <p>✔ 適合24小時運行</p>
+        </div>
+      </div>
+      <div class="price">HK$ 1,700</div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="images/prod7.jpg" alt="戶外電擊式滅蚊機">
+    <div class="product-info">
+      <h3>戶外電擊式滅蚊機</h3>
+      <p>適合戶外較大的地方，例如：公園、室外運動場、遊憩的地方等</p>
+      <div style="font-size:13px; color:#555; margin:10px 0; line-height:1.7;">
+        <p>⚡ 滅蚊功率：9-13W</p>
+        <p>🌿 適用面積：10–400㎡</p>
+        <p>💧 防水等級：IP55 防暴雨 防塵 防雷</p>
+        <p>🔌 供電：AC 220V/太陽能</p>
+        <p>📌 安裝：泥地 / 水泥地</p>
+        <div style="border-top:1px solid #eee; padding-top:8px; margin-top:10px;">
+          <p>✔ 大範圍強效滅蚊</p>
+          <p>✔ 高壓電擊快速滅蟲</p>
+          <p>✔ 加厚防護網安全設計</p>
+          <p>✔ 戶外大空間專用</p>
+        </div>
+      </div>
+      <div class="price">HK$ 2,500</div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="images/prod6.jpg" alt="室內掛牆式數據顯示滅蚊機">
+    <div class="product-info">
+      <h3>室內掛牆式數據顯示滅蚊機</h3>
+      <p>節省空間，安裝簡易穩固 適合醫院室內、餐廳、學校課室等</p>
+      <div style="font-size:13px; color:#555; margin:10px 0; line-height:1.7;">
+        <p>⚡ 功率：8W/16W</p>
+        <p>🌿 適用面積：單管50㎡/雙管100㎡</p>
+        <p>💧 防水等級：室內防塵</p>
+        <p>🔌 供電：AC 220V</p>
+        <p>📌 安裝：牆身緊貼</p>
+        <div style="border-top:1px solid #eee; padding-top:8px; margin-top:10px;">
+          <p>✔ 超薄掛牆節省空間</p>
+          <p>✔ LED運行數據顯示</p>
+          <p>✔ 超靜音無聲運行</p>
+          <p>✔ 餐飲醫療場所專用</p>
+        </div>
+      </div>
+      <div class="price">HK$ 1,500</div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="images/prod8.jpg" alt="室內外移動吸入式滅蚊機">
+    <div class="product-info">
+      <h3>室內外移動吸入式滅蚊機</h3>
+      <p>適合學校、醫院、村屋、會所、庭院、餐廳戶外的地方</p>
+      <div style="font-size:13px; color:#555; margin:10px 0; line-height:1.7;">
+        <p>⚡ 功率：28W</p>
+        <p>🌿 適用面積：100–160㎡</p>
+        <p>💧 防水等級：IP55 防暴雨 防塵</p>
+        <p>🔌 供電：AC 220V</p>
+        <p>📌 安裝：可移動擺放</p>
+        <div style="border-top:1px solid #eee; padding-top:8px; margin-top:10px;">
+          <p>✔ 內外兩用靈活擺放</p>
+          <p>✔ 強吸力風道設計</p>
+          <p>✔ 環保無毒誘蚊光源</p>
+          <p>✔ 易拆外殼方便清潔</p>
+          <p>✔ 上門安裝及售後保養</p>
+        </div>
+      </div>
+      <div class="price">HK$ 2,800</div>
+    </div>
+  </div>
+
+</div>
+
+<h2 class="section-title" id="cases">各類場地安裝案例</h2>
+<div class="container case-grid">
+
+  <div class="case-card">
+    <img src="images/prod9.jpg" alt="掛牆式滅蚊機安裝">
+    <div class="case-info">
+      <h3>掛牆式滅蚊機安裝</h3>
+      <p>外牆、欄杆、走廊均可安裝，節省空間，防水耐用。</p>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <img src="images/prod10.jpg" alt="學校/院舎/安老院/醫院室內滅蚊機安裝">
+    <div class="case-info">
+      <h3>學校/院舎/安老院/醫院室內</h3>
+      <p>班房、走廊、醫院病房，保護學生、病人遠離蚊患。</p>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <img src="images/prod11.jpg" alt="學院/屋苑大堂滅蚊機安裝">
+    <div class="case-info">
+      <h3>學院/屋苑大堂</h3>
+      <p>戶外等候區、後花園、半室外、餐廳室外等地方</p>
+    </div>
+  </div>
+	
+	<div class="case-card">
+    <img src="images/prod12.jpg" alt="公園/戶外/室外公共地方滅蚊機安裝">
+    <div class="case-info">
+      <h3>公園/戶外/室外公共地方</h3>
+      <p>戶外等候區、花園，安全無毒，適合多人聚集的環境。</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="container">
+    <div class="box">
+        <h2>滅蚊機使用與保養小知識</h2>
+        <p>正確使用和保養，可以讓滅蚊機效果更好、使用更長久：</p>
+        <ul>
+            <li>🔹 安裝位置：建議離地面1.5–2米，避開強風、陽光直射</li>
+            <li>🔹 使用時間：黃昏至凌晨（蚊出沒高峰期）開機效果最佳</li>
+            <li>🔹 定期清潔：每1–2週清理死蟲、灰塵，保持機內乾淨</li>
+            <li>🔹 誘餌/耗材：建議每2–3個月更換，維持誘蚊效果</li>
+            <li>🔹 雨天注意：戶外機型雖防水，但建議避免長期浸泡積水</li>
+            <li>🔹 長期不用：關閉電源，清潔乾燥後存放，防塵防鏽</li>
+            <li>🔹 故障異常：出現異音、不工作、效果明顯下降，歡迎聯絡我們維修</li>
+        </ul>
+        <p style="margin-top:10px; font-weight:bold;">
+            定期保養＝效果穩定＋延長機器壽命。
+        </p>
+    </div>
+</div>
+
+<h2 class="section-title" id="about">關於我們</h2>
+<div class="container">
+  <div class="about-box">
+    <p>我們為獨立服務團隊 <strong>hkamazingfest</strong>，專注滅蚊機銷售、安裝、保養一條龍服務，並與 <strong>welltechpro蟲控有限公司</strong> 緊密合作。</p>
+    <p>服務合法正規，施工安全有保障。</p>
+    <p>多年來服務過無數村屋、私家花園、餐廳、學校、醫院及商業大廈，憑著細心、負責、專業的態度，獲得客戶一致信賴。</p>
+    <p>我們堅持使用安全、高效、環保的設備，為你打造舒適無蚊蟲的生活及營業環境。</p>
+    <p>沒有大公司的昂貴收費，只有誠懇實際的服務與專業技術。</p>
+  </div>
+</div>
+
+<h2 class="section-title" id="contact">聯絡我們</h2>
+<div class="container">
+  <div class="contact-box">
+    <p><strong>WhatsApp：62588856</strong></p>
+    <p><strong>Email：hkamazingfest@gmail.com</strong></p>
+    <p><strong>服務地區：</strong> 香港、九龍、新界、離島</p>
+    <p><strong>營業時間：</strong> 星期一至六 9:00–18:00</p>
+  </div>
+</div>
+
+<footer>
+  <p>專業戶外滅蚊機安裝服務 © 2026 版權所有</p>
+</footer>
+
+</body>
+</html>
